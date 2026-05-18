@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGG Multiverse | Bionic Animal Series</title>
+    <style>
+                /* EL PUNTERO MGG CORP */
+        html, body {
+            /* Forzamos el puntero en toda la web */
+            cursor: url("{{ url_for('static', filename='puntero.png') }}"), auto !important;
+        }
+
+        /* Forzamos que se mantenga al pasar por botones y enlaces */
+        a, button, .btn-mgg, [role="button"] {
+            cursor: url("{{ url_for('static', filename='puntero.png') }}"), pointer !important;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@200;300;400;600&display=swap');
+
+        :root {
+            --gold: #c5a059;
+            --soft-white: #fdfdfd;
+            --pure-white: #ffffff;
+            --text-main: #121212;
+            --text-light: #757575;
+            --circle-opacity: rgba(255, 255, 255, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--soft-white);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container { width: 80%; max-width: 1400px; margin: 0 auto; }
+
+        /* HEADER & HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at center, #fff 0%, #fdfdfd 100%);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 10vw, 8.5rem);
+            font-weight: 900;
+            line-height: 0.9;
+            z-index: 10;
+            letter-spacing: -3px;
+            margin-bottom: -20px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 0.8rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        /* CÍRCULO BLANCO 70% DETRÁS DE ANIMAL.PNG */
+        .image-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .white-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--circle-opacity);
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 20px 70px rgba(0,0,0,0.03);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-img {
+            width: 500px;
+            height: auto;
+            position: relative;
+            z-index: 5;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.08));
+            animation: organicFloat 9s ease-in-out infinite;
+        }
+
+        @keyframes organicFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(10px, -15px) rotate(1deg); }
+            66% { transform: translate(-10px, -10px) rotate(-1deg); }
+        }
+
+        /* SECCIONES DE TEXTO */
+        .section-padding { padding: 150px 0; }
+
+        .editorial-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 120px;
+            align-items: flex-start;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .heading-large {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 40px;
+        }
+
+        .rich-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        .rich-text p { margin-bottom: 30px; }
+
+        /* ESPECIFICACIONES BIOMÉTRICAS */
+        .specs-list {
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .spec-label { font-size: 0.7rem; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+        .spec-value { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+
+        /* MANTENIMIENTO: REFERENCIA A HUMANOIDE2.PNG */
+        .maint-section {
+            background-color: #fff;
+            padding: 140px 0;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .maint-flex {
+            display: flex;
+            align-items: center;
+            gap: 100px;
+        }
+
+        .maint-content { flex: 1.1; }
+        .maint-image-wrap { flex: 0.9; }
+        .maint-img { width: 100%; max-width: 550px; height: auto; }
+
+        .maint-check { list-style: none; margin-top: 45px; }
+        .maint-check li {
+            padding: 18px 0;
+            border-bottom: 1px solid #f8f8f8;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .maint-check li::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+
+        /* COLUMNAS DE CIERRE */
+        .columns-block {
+            column-count: 2;
+            column-gap: 80px;
+            margin-top: 60px;
+            padding-bottom: 100px;
+        }
+
+        footer {
+            padding: 120px 0;
+            background: #121212;
+            color: #fff;
+            text-align: center;
+        }
+
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 20px; letter-spacing: 2px; }
+        .footer-copy { opacity: 0.3; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+        /* BOTÓN DE RETORNO PERSISTENTE - MGG OMEGA STYLE */
+        .back-btn-fixed {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #c5a059; /* Oro Champagne */
+            border: none;
+            border-radius: 0; /* Mantiene la estética robusta y cuadrada de MGG */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10001; /* Por encima de la navegación principal */
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-decoration: none;
+        }
+
+        .back-btn-fixed:hover {
+            background-color: #8e6d2f; /* Oro Obscuro al pasar el mouse */
+            transform: translateX(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+        }
+
+        .back-btn-fixed svg {
+            width: 30px;
+            height: 30px;
+            fill: #ffffff; /* Flecha blanca robusta */
+            transition: transform 0.5s ease;
+        }
+
+        .back-btn-fixed:hover svg {
+            transform: scale(1.1);
+        }
+
+        /* Ocultar en pantallas muy pequeñas si interfiere con el logo */
+        @media (max-width: 768px) {
+            .back-btn-fixed {
+                top: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+<body>
+    <div id="mgg-transition">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="MGG Logo" class="transition-logo">
+    </div>
+
+    <style>
+        #mgg-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, #f7e7ce 0%, #c5a059 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            filter: blur(20px);
+            transition: opacity 0.5s ease, filter 0.5s ease;
+        }
+        .transition-logo {
+            width: 200px; 
+            height: auto;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        #mgg-transition.fade-out {
+            opacity: 1 !important;
+            filter: blur(0px) !important;
+        }
+        #mgg-transition.fade-out .transition-logo {
+            opacity: 1;
+            transform: scale(1);
+        }
+        body.blur-in {
+            animation: blurInEffect 0.8s ease-out forwards;
+        }
+        @keyframes blurInEffect {
+            from { filter: blur(15px); opacity: 0; }
+            to { filter: blur(0px); opacity: 1; }
+        }
+
+        .specs-table-wrapper { 
+            width: 100%; 
+            overflow-x: auto; 
+        }
+        .specs-table { 
+            white-space: nowrap; /* Evita que los textos se partan en dos líneas */
+        }
+
+        /* ==========================================================================
+        --- CONFIGURACIÓN RESPONSIVA EXCLUSIVA PARA MÓVILES Y TABLETS ---
+        ========================================================================== */
+        @media (max-width: 992px) {
+            :root { 
+                --nav-height: 80px; /* Reducimos la altura del menú para ganar pantalla */
+            }
+            
+            /* 1. Menú de Navegación */
+            .nav-content { 
+                flex-direction: column; /* Apila el logo arriba y los enlaces abajo */
+                gap: 10px; 
+                padding: 10px 0; 
+            }
+            .brand-identity { 
+                font-size: 1.4rem; 
+                letter-spacing: 4px; 
+            }
+            .nav-links { 
+                gap: 15px; 
+                flex-wrap: wrap; /* Si no caben los enlaces en una línea, bajan a la siguiente */
+                justify-content: center; 
+            }
+            .nav-links a { 
+                font-size: 0.6rem; 
+                letter-spacing: 2px; 
+            }
+
+            /* 2. Sección de Bienvenida (Hero) */
+            .hero-title { 
+                font-size: clamp(3rem, 10vw, 5rem) !important; /* Achica el título gigante */
+            }
+            .hero-motto { 
+                padding: 20px 30px; /* Reduce el colchón del lema */
+            }
+            .hero-motto p { 
+                font-size: 1.4rem; 
+            }
+            header.full-screen-hero p { 
+                font-size: 0.9rem !important; 
+                padding: 0 10px; 
+            }
+
+            /* 3. Catálogo de Productos (Grid) */
+            .product-grid { 
+                grid-template-columns: 1fr; /* Pasa de 3 columnas horizontales a 1 columna vertical */
+                gap: 40px; 
+                padding: 60px 0; 
+            }
+            .product-card { 
+                padding: 40px 20px; 
+            }
+            .product-name { 
+                font-size: 1.8rem; 
+            }
+            
+            /* 4. Glosario Técnico */
+            .glossary-grid { 
+                grid-template-columns: 1fr 1fr; /* Pasa de 4 columnas a un cómodo grid de 2x2 */
+                gap: 15px; 
+                padding: 40px 0; 
+            }
+
+            /* 5. Bloque de Mantenimiento */
+            .maintenance-block { 
+                flex-direction: column; /* Coloca la imagen arriba y los textos abajo */
+                padding: 60px 20px; 
+                text-align: center; 
+            }
+            .maint-image { 
+                padding-right: 0; 
+                margin-bottom: 40px; 
+            }
+            .maint-content { 
+                padding-left: 0; 
+            }
+            .maint-content h2 { 
+                font-size: 2.2rem; 
+            }
+            .maint-content p { 
+                font-size: 0.95rem; 
+            }
+
+            /* 6. Adaptación de la Ventana del Chatbot */
+            #chat-window { 
+                width: calc(100vw - 40px); /* Ocupa casi todo el ancho del móvil */
+                height: 450px; 
+                right: -10px; 
+                bottom: 110px; 
+            }
+            #mgg-chat-fixed {
+                /* Cambié el círculo del chat a clase en mi código anterior, 
+                pero aplicando esto a tu ID actual reducirá su tamaño en móvil */
+                transform: scale(0.85); 
+                right: 15px;
+                bottom: 15px;
+            }
+            
+            /* Títulos generales de secciones */
+            .section-header h2 { 
+                font-size: 2.2rem; 
+            }
+        }
+
+        /* Ajuste extremo para teléfonos muy pequeños (Pantallas verticales como iPhone SE) */
+        @media (max-width: 480px) {
+            .glossary-grid { 
+                grid-template-columns: 1fr; /* El glosario pasa a una sola columna */
+            }
+            .hero-title { 
+                font-size: 2.5rem !important; 
+            }
+        }
+    </style>
+    <a href="{{ url_for('index') }}" class="back-btn-fixed" title="VOLVER AL HUB GLOBAL">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+        </svg>
+    </a>
+    <header class="hero">
+        <span class="hero-subtitle">Bionic Instinct // MGG Corp</span>
+        <h1 class="hero-title">The Animal</h1>
+        <div class="image-container">
+            <div class="white-circle"></div>
+            <img src="{{ url_for('static', filename='animal-robot.png') }}" alt="MGG Bionic Animal" class="hero-img">
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="section-padding">
+            <div class="editorial-layout">
+                <div>
+                    <span class="eyebrow">Biomimicry Evolution</span>
+                    <h2 class="heading-large">La naturaleza, perfeccionada.</h2>
+                    <div class="rich-text">
+                        <p>La unidad Animal de MGG Corp representa el pináculo de la biomimética aplicada. No es solo una simulación de movimiento, sino una integración total de instinto computacional y agilidad física, diseñada para patrullaje y asistencia en terrenos de difícil acceso.</p>
+                        <p>Gracias a la tecnología de sensores <b>Logitech</b> de última generación, esta unidad posee una percepción espacial que supera los sentidos biológicos, procesada en tiempo real por el ecosistema.<b>Apple Silicon</b></p>
+                    </div>
+                </div>
+                <div class="specs-list">
+                    <div class="spec-row"><span class="spec-label">Neural Core</span><span class="spec-value">Apple M3 Animal Hub</span></div>
+                    <div class="spec-row"><span class="spec-label">Optical Array</span><span class="spec-value">Logitech Predator Vision</span></div>
+                    <div class="spec-row"><span class="spec-label">Chassis</span><span class="spec-value">Carbon-Fiber Bone Structure</span></div>
+                    <div class="spec-row"><span class="spec-label">Top Speed</span><span class="spec-value">65 km/h Assisted</span></div>
+                    <div class="spec-row"><span class="spec-label">Autonomy</span><span class="spec-value">72 Hours Eco-Mode</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section style="text-align: center; padding: 80px 0;">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 2.8rem; font-style: italic;">"La agilidad no es solo velocidad, es la capacidad de decidir en milisegundos."</h3>
+        </section>
+
+    </div>
+
+    <section class="maint-section">
+        <div class="container">
+            <div class="maint-flex">
+                <div class="maint-content">
+                    <span class="eyebrow">Integrity Systems</span>
+                    <h2 class="heading-large">Soporte Técnico de Flota</h2>
+                    <p class="rich-text">El mantenimiento de la serie Animal se integra en el flujo de trabajo global de MGG, compartiendo protocolos con la serie Sentinel H-7 para asegurar una compatibilidad total de piezas.<b>Apple</b> y <b>Logitech</b></p>
+                    <ul class="maint-check">
+                        <li>Verificación de actuadores hidráulicos en extremidades</li>
+                        <li>Calibración de balance dinámico mediante Apple Neural Engine</li>
+                        <li>Limpieza de lentes de zafiro de sensores Logitech</li>
+                        <li>Sincronización de registros de misión vía Starlink</li>
+                    </ul>
+                </div>
+                <div class="maint-image-wrap">
+                    <img src="{{ url_for('static', filename='animal-robot2.png') }}" alt="Engineering Support" class="maint-img">
+                </div>
+            </div>
+
+            <div class="columns-block">
+                <div class="rich-text">
+                    <p>En el año 2026, la seguridad biónica exige que las unidades Animal sean capaces de operar en climas extremos. Por ello, la estructura interna ha sido reforzada con materiales aeroespaciales que disipan el calor generado por el procesamiento intenso de datos visuales.</p>
+                    <p>La colaboración con <b>Logitech</b> ha permitido crear un sistema de audio direccional que detecta frecuencias inaudibles para el ser humano, permitiendo a la unidad Animal actuar como un centinela silencioso y ultra-eficiente en cualquier entorno del multiverso.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">MGG CORPORATION</div>
+            <p style="margin-bottom: 25px; opacity: 0.5; font-size: 0.85rem;">Definiendo el futuro de la biónica orgánica.</p>
+            <p class="footer-copy">© 2026 MGG CORPORATION | INNOVACION HACIA EL FUTURO</p>
+        </div>
+    </footer>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('blur-in');
+        });
+
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const destination = this.href;
+                if (destination && !destination.includes('#') && destination.includes(window.location.host)) {
+                    e.preventDefault(); 
+                    const transitionLayer = document.getElementById('mgg-transition');
+                    transitionLayer.classList.add('fade-out');
+                    document.body.style.filter = "blur(10px)";
+                    document.body.style.transition = "filter 0.5s ease";
+                    setTimeout(() => {
+                        window.location.href = destination;
+                    }, 700); 
+                }
+            });
+        });
+    </script>
+</body>
+</body>
+</html>

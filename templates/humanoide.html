@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGG Multiverse | Sentinel H-7 Final Edition</title>
+    <style>
+                /* EL PUNTERO MGG CORP */
+        html, body {
+            /* Forzamos el puntero en toda la web */
+            cursor: url("{{ url_for('static', filename='puntero.png') }}"), auto !important;
+        }
+
+        /* Forzamos que se mantenga al pasar por botones y enlaces */
+        a, button, .btn-mgg, [role="button"] {
+            cursor: url("{{ url_for('static', filename='puntero.png') }}"), pointer !important;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@200;300;400;600&display=swap');
+
+        :root {
+            --gold: #c5a059;
+            --soft-white: #fdfdfd;
+            --pure-white: #ffffff;
+            --text-main: #121212;
+            --text-light: #757575;
+            --circle-opacity: rgba(255, 255, 255, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--soft-white);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container { width: 80%; max-width: 1400px; margin: 0 auto; }
+
+        /* HEADER & HERO */
+        .hero {
+            height: 110vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at center, #fff 0%, #fdfdfd 100%);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(5rem, 12vw, 10rem);
+            font-weight: 900;
+            line-height: 0.9;
+            z-index: 10;
+            letter-spacing: -2px;
+            margin-bottom: -40px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 0.7rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 60px;
+            font-weight: 600;
+        }
+
+        /* EL CÍRCULO BLANCO 70% DETRÁS */
+        .image-container {
+            position: relative;
+            width: 700px;
+            height: 700px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .white-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--circle-opacity);
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.02);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-img {
+            width: 600px;
+            height: auto;
+            position: relative;
+            z-index: 5;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.05));
+            animation: softFloat 10s ease-in-out infinite;
+        }
+
+        @keyframes softFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-25px) scale(1.02); }
+        }
+
+        /* SECCIONES EDITORIALES */
+        .section-padding { padding: 180px 0; }
+
+        .editorial-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 120px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .heading-large {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 40px;
+        }
+
+        .rich-text {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        .rich-text p { margin-bottom: 30px; }
+
+        /* TABLA DE LUJO */
+        .specs-grid {
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .spec-item {
+            border-bottom: 1px solid #e5e5e5;
+            padding-bottom: 15px;
+        }
+
+        .spec-label { font-size: 0.75rem; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+        .spec-value { font-family: 'Playfair Display', serif; font-size: 1.3rem; display: block; margin-top: 5px; }
+
+        /* MANTENIMIENTO CON HUMANOIDE2.PNG */
+        .maint-section {
+            background-color: #fff;
+            padding: 150px 0;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .maint-flex {
+            display: flex;
+            align-items: center;
+            gap: 100px;
+        }
+
+        .maint-content { flex: 1; }
+        .maint-image-wrap { flex: 1; text-align: right; }
+        .maint-img { width: 100%; max-width: 650px; height: auto; }
+
+        .maint-list { list-style: none; margin-top: 50px; }
+        .maint-list li {
+            padding: 25px 0;
+            border-bottom: 1px solid #f5f5f5;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.05rem;
+        }
+
+        .maint-list b { color: var(--gold); }
+
+        /* SECCIÓN DE TEXTO LARGO (PHILOSOPHY) */
+        .philosophy-block {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .philosophy-block h2 { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-style: italic; margin-bottom: 30px; }
+
+        footer {
+            padding: 120px 0;
+            background: #121212;
+            color: #fff;
+            text-align: center;
+        }
+
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 20px; }
+        .footer-copy { opacity: 0.4; font-size: 0.8rem; letter-spacing: 1px; }
+        /* BOTÓN DE RETORNO PERSISTENTE - MGG OMEGA STYLE */
+        .back-btn-fixed {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #c5a059; /* Oro Champagne */
+            border: none;
+            border-radius: 0; /* Mantiene la estética robusta y cuadrada de MGG */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10001; /* Por encima de la navegación principal */
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-decoration: none;
+        }
+
+        .back-btn-fixed:hover {
+            background-color: #8e6d2f; /* Oro Obscuro al pasar el mouse */
+            transform: translateX(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+        }
+
+        .back-btn-fixed svg {
+            width: 30px;
+            height: 30px;
+            fill: #ffffff; /* Flecha blanca robusta */
+            transition: transform 0.5s ease;
+        }
+
+        .back-btn-fixed:hover svg {
+            transform: scale(1.1);
+        }
+
+        /* Ocultar en pantallas muy pequeñas si interfiere con el logo */
+        @media (max-width: 768px) {
+            .back-btn-fixed {
+                top: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }      
+    </style>
+</head>
+<body>
+<body>
+    <div id="mgg-transition">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="MGG Logo" class="transition-logo">
+    </div>
+
+    <style>
+        #mgg-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, #f7e7ce 0%, #c5a059 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            filter: blur(20px);
+            transition: opacity 0.5s ease, filter 0.5s ease;
+        }
+        .transition-logo {
+            width: 200px; 
+            height: auto;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        #mgg-transition.fade-out {
+            opacity: 1 !important;
+            filter: blur(0px) !important;
+        }
+        #mgg-transition.fade-out .transition-logo {
+            opacity: 1;
+            transform: scale(1);
+        }
+        body.blur-in {
+            animation: blurInEffect 0.8s ease-out forwards;
+        }
+        @keyframes blurInEffect {
+            from { filter: blur(15px); opacity: 0; }
+            to { filter: blur(0px); opacity: 1; }
+        }
+
+        .specs-table-wrapper { 
+            width: 100%; 
+            overflow-x: auto; 
+        }
+        .specs-table { 
+            white-space: nowrap; /* Evita que los textos se partan en dos líneas */
+        }    
+
+        /* ==========================================================================
+        --- CONFIGURACIÓN RESPONSIVA EXCLUSIVA PARA MÓVILES Y TABLETS ---
+        ========================================================================== */
+        @media (max-width: 992px) {
+            :root { 
+                --nav-height: 80px; /* Reducimos la altura del menú para ganar pantalla */
+            }
+            
+            /* 1. Menú de Navegación */
+            .nav-content { 
+                flex-direction: column; /* Apila el logo arriba y los enlaces abajo */
+                gap: 10px; 
+                padding: 10px 0; 
+            }
+            .brand-identity { 
+                font-size: 1.4rem; 
+                letter-spacing: 4px; 
+            }
+            .nav-links { 
+                gap: 15px; 
+                flex-wrap: wrap; /* Si no caben los enlaces en una línea, bajan a la siguiente */
+                justify-content: center; 
+            }
+            .nav-links a { 
+                font-size: 0.6rem; 
+                letter-spacing: 2px; 
+            }
+
+            /* 2. Sección de Bienvenida (Hero) */
+            .hero-title { 
+                font-size: clamp(3rem, 10vw, 5rem) !important; /* Achica el título gigante */
+            }
+            .hero-motto { 
+                padding: 20px 30px; /* Reduce el colchón del lema */
+            }
+            .hero-motto p { 
+                font-size: 1.4rem; 
+            }
+            header.full-screen-hero p { 
+                font-size: 0.9rem !important; 
+                padding: 0 10px; 
+            }
+
+            /* 3. Catálogo de Productos (Grid) */
+            .product-grid { 
+                grid-template-columns: 1fr; /* Pasa de 3 columnas horizontales a 1 columna vertical */
+                gap: 40px; 
+                padding: 60px 0; 
+            }
+            .product-card { 
+                padding: 40px 20px; 
+            }
+            .product-name { 
+                font-size: 1.8rem; 
+            }
+            
+            /* 4. Glosario Técnico */
+            .glossary-grid { 
+                grid-template-columns: 1fr 1fr; /* Pasa de 4 columnas a un cómodo grid de 2x2 */
+                gap: 15px; 
+                padding: 40px 0; 
+            }
+
+            /* 5. Bloque de Mantenimiento */
+            .maintenance-block { 
+                flex-direction: column; /* Coloca la imagen arriba y los textos abajo */
+                padding: 60px 20px; 
+                text-align: center; 
+            }
+            .maint-image { 
+                padding-right: 0; 
+                margin-bottom: 40px; 
+            }
+            .maint-content { 
+                padding-left: 0; 
+            }
+            .maint-content h2 { 
+                font-size: 2.2rem; 
+            }
+            .maint-content p { 
+                font-size: 0.95rem; 
+            }
+
+            /* 6. Adaptación de la Ventana del Chatbot */
+            #chat-window { 
+                width: calc(100vw - 40px); /* Ocupa casi todo el ancho del móvil */
+                height: 450px; 
+                right: -10px; 
+                bottom: 110px; 
+            }
+            #mgg-chat-fixed {
+                /* Cambié el círculo del chat a clase en mi código anterior, 
+                pero aplicando esto a tu ID actual reducirá su tamaño en móvil */
+                transform: scale(0.85); 
+                right: 15px;
+                bottom: 15px;
+            }
+            
+            /* Títulos generales de secciones */
+            .section-header h2 { 
+                font-size: 2.2rem; 
+            }
+        }
+
+        /* Ajuste extremo para teléfonos muy pequeños (Pantallas verticales como iPhone SE) */
+        @media (max-width: 480px) {
+            .glossary-grid { 
+                grid-template-columns: 1fr; /* El glosario pasa a una sola columna */
+            }
+            .hero-title { 
+                font-size: 2.5rem !important; 
+            }
+        }
+    </style>    
+<!-- BOTÓN DE RETORNO AL INDEX.HTML -->
+    <a href="{{ url_for('index') }}" class="back-btn-fixed" title="VOLVER AL HUB GLOBAL">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+        </svg>
+    </a>
+    <header class="hero">
+        <span class="hero-subtitle">Engineering Excellence // MGG Corp</span>
+        <h1 class="hero-title">Sentinel H-7</h1>
+        <div class="image-container">
+            <div class="white-circle"></div>
+            <img src="{{ url_for('static', filename='humanoide.png') }}" alt="Sentinel H-7 Alpha" class="hero-img">
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="section-padding">
+            <div class="editorial-layout">
+                <div>
+                    <span class="eyebrow">The Vision</span>
+                    <h2 class="heading-large">Simplicidad en la complejidad absoluta.</h2>
+                    <div class="rich-text">
+                        <p>El Sentinel H-7 representa un cambio de paradigma en la robótica de servicio. No buscamos crear una máquina que intimide, sino una presencia que se integre con naturalidad en espacios de alto nivel, desde estadios de élite hasta centros de investigación.</p>
+                        <p>A través de la integración de procesadores <b>Apple Silicon</b>, logramos que la unidad no solo reaccione, sino que anticipe los movimientos humanos con una latencia imperceptible de 0.75ms.</p>
+                    </div>
+                </div>
+                <div class="specs-grid">
+                    <div class="spec-item"><span class="spec-label">Neural Engine</span><span class="spec-value">Apple M3-MGG Custom</span></div>
+                    <div class="spec-item"><span class="spec-label">Vision Sensor</span><span class="spec-value">Logitech Ultra-HD LiDAR</span></div>
+                    <div class="spec-item"><span class="spec-label">Chassis Material</span><span class="spec-value">Cerámica Líquida</span></div>
+                    <div class="spec-item"><span class="spec-label">Battery Life</span><span class="spec-value">168 Horas Activas</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="philosophy-block">
+            <h2>"La elegancia es la última forma de sofisticación técnica."</h2>
+            <p class="rich-text" style="text-align: center;">Cada curva del H-7 ha sido diseñada para minimizar la resistencia al aire y maximizar la disipación térmica pasiva, eliminando la necesidad de ventiladores ruidosos.</p>
+        </section>
+
+    </div>
+
+    <section class="maint-section">
+        <div class="container">
+            <div class="maint-flex">
+                <div class="maint-content">
+                    <span class="eyebrow">Service & Care</span>
+                    <h2 class="heading-large">Protocolo de Mantenimiento MOD.2</h2>
+                    <p class="rich-text">Para preservar la integridad del Sentinel H-7, es vital seguir el calendario de optimización desarrollado por nuestros ingenieros en conjunto con <b>Logitech</b> y <b>Apple</b></p>
+                    <ul class="maint-list">
+                        <li><span>Ajuste de servos biónicos</span> <b>Trimestral</b></li>
+                        <li><span>Calibración de sensores ópticos Logitech</span> <b>Mensual</b></li>
+                        <li><span>Diagnóstico de Apple Secure Enclave</span> <b>Semanal</b></li>
+                        <li><span>Sustitución de dermis de cerámica</span> <b>Cada 2 años</b></li>
+                        <li><span>Sincronización MGG Multiverse Cloud</span> <b>Diaria</b></li>
+                    </ul>
+                </div>
+                <div class="maint-image-wrap">
+                    <img src="{{ url_for('static', filename='humanoide2.png') }}" alt="Sentinel H7 Maintenance" class="maint-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #f9f9f9;">
+        <div class="container">
+            <div class="rich-text" style="column-count: 2; column-gap: 80px;">
+                <p>La durabilidad del modelo H-7 se basa en su capacidad de autodiagnóstico constante. Mediante el uso de inteligencia artificial distribuida, la unidad es capaz de detectar micro-fisuras en sus articulaciones antes de que estas afecten el rendimiento. Este enfoque preventivo reduce los costes operativos en un 40% comparado con modelos anteriores.</p>
+                <p>Además, la colaboración con <b>Logitech</b> ha permitido integrar una visión periférica de 270 grados sin distorsión esférica, algo vital para el arbitraje deportivo donde cada ángulo cuenta. La unidad procesa más de 2 terabits de datos visuales por segundo gracias al ancho de banda de la arquitectura de memoria unificada de Apple.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">MGG CORPORATION</div>
+            <p style="margin-bottom: 40px; opacity: 0.7; max-width: 600px; margin-left: auto; margin-right: auto;">Líderes mundiales en el desarrollo de soluciones biónicas integradas para el multiverso deportivo y de seguridad.</p>
+            <p class="footer-copy">© 2026 MGG CORPORATION | INNOVACION HACIA EL FUTURO</p>
+        </div>
+    </footer>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('blur-in');
+        });
+
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const destination = this.href;
+                if (destination && !destination.includes('#') && destination.includes(window.location.host)) {
+                    e.preventDefault(); 
+                    const transitionLayer = document.getElementById('mgg-transition');
+                    transitionLayer.classList.add('fade-out');
+                    document.body.style.filter = "blur(10px)";
+                    document.body.style.transition = "filter 0.5s ease";
+                    setTimeout(() => {
+                        window.location.href = destination;
+                    }, 700); 
+                }
+            });
+        });
+    </script>
+</body>
+</body>
+</html>

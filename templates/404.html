@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - MGG Corporation</title>
+    <style>
+                /* EL PUNTERO MGG CORP */
+        html, body {
+            /* Forzamos el puntero en toda la web */
+            cursor: url("{{ url_for('static', filename='puntero.png') }}"), auto !important;
+        }
+
+        /* Forzamos que se mantenga al pasar por botones y enlaces */
+        a, button, .btn-mgg, [role="button"] {
+            cursor: url("{{ url_for('static', filename='puntero.png') }}"), pointer !important;
+        }
+        :root {
+            --mgg-gold: #c5a059;
+            --mgg-gold-dark: #8a6d3b;
+            --mgg-bg: #0a0a0a;
+        }
+
+        body {
+            background-color: var(--mgg-bg);
+            color: #ffffff;
+            font-family: 'Segoe UI', 'Arial Black', sans-serif; /* Tipografía limpia y fuerte */
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 404 Gigante y Dorado */
+        .error-code {
+            font-size: clamp(8rem, 20vw, 13rem);
+            font-weight: 900;
+            line-height: 0.9;
+            margin: 0;
+            background: linear-gradient(to bottom, var(--mgg-gold), var(--mgg-gold-dark));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(197, 160, 89, 0.2));
+            letter-spacing: -5px;
+        }
+
+        /* Frase MGG CORP Estilo */
+        .lost-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 12px;
+            color: #ffffff;
+            margin: 20px 0 10px 0;
+            /* El mismo estilo de "SOMOS LO QUE IMAGINAMOS SER" */
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .explanation {
+            font-size: 1rem;
+            color: #888;
+            max-width: 500px;
+            line-height: 1.6;
+            letter-spacing: 2px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        /* Botón Redondeado y Alargado */
+        .btn-mgg {
+            display: inline-block;
+            padding: 15px 80px; /* Alargado horizontalmente */
+            border: 2px solid var(--mgg-gold);
+            color: var(--mgg-gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 5px;
+            border-radius: 50px; /* Bordes redondeados */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: transparent;
+        }
+
+        .btn-mgg:hover {
+            background-color: var(--mgg-gold);
+            color: var(--mgg-bg);
+            box-shadow: 0 0 40px rgba(197, 160, 89, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Decoración sutil */
+        .decoration {
+            width: 100px;
+            height: 2px;
+            background: var(--mgg-gold);
+            margin: 10px 0;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="error-code">404</h1>
+        
+        <div class="lost-text">¿TE HAS PERDIDO?</div>
+        
+        <div class="decoration"></div>
+        
+        <p class="explanation">
+            La secuencia de enlace se ha roto. <br>
+            El destino que buscas ha sido desclasificado o movido a un servidor restringido.
+        </p>
+
+        <a href="{{ url_for('index') }}" class="btn-mgg">OFFICIAL PAGE</a>
+    </div>
+</body>
+</html>

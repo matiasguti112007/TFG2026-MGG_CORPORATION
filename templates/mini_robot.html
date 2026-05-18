@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGG Multiverse | Mini-Robot Series Dossier</title>
+    <style>
+                /* EL PUNTERO MGG CORP */
+        html, body {
+            /* Forzamos el puntero en toda la web */
+            cursor: url("{{ url_for('static', filename='puntero.png') }}"), auto !important;
+        }
+
+        /* Forzamos que se mantenga al pasar por botones y enlaces */
+        a, button, .btn-mgg, [role="button"] {
+            cursor: url("{{ url_for('static', filename='puntero.png') }}"), pointer !important;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@200;300;400;600&display=swap');
+
+        :root {
+            --gold: #c5a059;
+            --soft-white: #fdfdfd;
+            --pure-white: #ffffff;
+            --text-main: #121212;
+            --text-light: #757575;
+            --circle-opacity: rgba(255, 255, 255, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--soft-white);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container { width: 80%; max-width: 1400px; margin: 0 auto; }
+
+        /* HEADER & HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at center, #fff 0%, #fdfdfd 100%);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 0.9;
+            z-index: 10;
+            letter-spacing: -2px;
+            margin-bottom: -30px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 0.6rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        /* EL CÍRCULO BLANCO 70% DETRÁS DEL MINI-ROBOT */
+        .image-container {
+            position: relative;
+            width: 550px;
+            height: 550px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .white-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--circle-opacity);
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 15px 60px rgba(0,0,0,0.02);
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-img {
+            width: 450px;
+            height: auto;
+            position: relative;
+            z-index: 5;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.05));
+            animation: softFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes softFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* CONTENIDO EDITORIAL */
+        .section-padding { padding: 150px 0; }
+
+        .editorial-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .heading-large {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 35px;
+        }
+
+        .rich-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        .rich-text p { margin-bottom: 25px; }
+
+        /* ESPECIFICACIONES TÉCNICAS */
+        .specs-grid {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .spec-item {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+        }
+
+        .spec-label { font-size: 0.7rem; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+        .spec-value { font-family: 'Playfair Display', serif; font-size: 1.2rem; display: block; margin-top: 4px; }
+
+        /* SECCIÓN MANTENIMIENTO CON HUMANOIDE2.PNG */
+        .maint-section {
+            background-color: #fff;
+            padding: 120px 0;
+            border-top: 1px solid #f2f2f2;
+        }
+
+        .maint-flex {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .maint-content { flex: 1; }
+        .maint-image-wrap { flex: 1; text-align: right; }
+        .maint-img { width: 100%; max-width: 600px; height: auto; }
+
+        .maint-list { list-style: none; margin-top: 40px; }
+        .maint-list li {
+            padding: 20px 0;
+            border-bottom: 1px solid #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+        }
+
+        .maint-list b { color: var(--gold); }
+
+        /* ARTÍCULO DE CIERRE */
+        .closure-text {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .closure-text h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 30px; }
+
+        footer {
+            padding: 100px 0;
+            background: #121212;
+            color: #fff;
+            text-align: center;
+        }
+
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 15px; }
+        .footer-copy { opacity: 0.4; font-size: 0.75rem; letter-spacing: 1px; }
+        /* BOTÓN DE RETORNO PERSISTENTE - MGG OMEGA STYLE */
+        .back-btn-fixed {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #c5a059; /* Oro Champagne */
+            border: none;
+            border-radius: 0; /* Mantiene la estética robusta y cuadrada de MGG */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10001; /* Por encima de la navegación principal */
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-decoration: none;
+        }
+
+        .back-btn-fixed:hover {
+            background-color: #8e6d2f; /* Oro Obscuro al pasar el mouse */
+            transform: translateX(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+        }
+
+        .back-btn-fixed svg {
+            width: 30px;
+            height: 30px;
+            fill: #ffffff; /* Flecha blanca robusta */
+            transition: transform 0.5s ease;
+        }
+
+        .back-btn-fixed:hover svg {
+            transform: scale(1.1);
+        }
+
+        /* Ocultar en pantallas muy pequeñas si interfiere con el logo */
+        @media (max-width: 768px) {
+            .back-btn-fixed {
+                top: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+<body>
+    <div id="mgg-transition">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="MGG Logo" class="transition-logo">
+    </div>
+
+    <style>
+        #mgg-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, #f7e7ce 0%, #c5a059 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            filter: blur(20px);
+            transition: opacity 0.5s ease, filter 0.5s ease;
+        }
+        .transition-logo {
+            width: 200px; 
+            height: auto;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        #mgg-transition.fade-out {
+            opacity: 1 !important;
+            filter: blur(0px) !important;
+        }
+        #mgg-transition.fade-out .transition-logo {
+            opacity: 1;
+            transform: scale(1);
+        }
+        body.blur-in {
+            animation: blurInEffect 0.8s ease-out forwards;
+        }
+        @keyframes blurInEffect {
+            from { filter: blur(15px); opacity: 0; }
+            to { filter: blur(0px); opacity: 1; }
+        }
+
+        .specs-table-wrapper { 
+            width: 100%; 
+            overflow-x: auto; 
+        }
+        .specs-table { 
+            white-space: nowrap; /* Evita que los textos se partan en dos líneas */
+        }
+
+        /* ==========================================================================
+        --- CONFIGURACIÓN RESPONSIVA EXCLUSIVA PARA MÓVILES Y TABLETS ---
+        ========================================================================== */
+        @media (max-width: 992px) {
+            :root { 
+                --nav-height: 80px; /* Reducimos la altura del menú para ganar pantalla */
+            }
+            
+            /* 1. Menú de Navegación */
+            .nav-content { 
+                flex-direction: column; /* Apila el logo arriba y los enlaces abajo */
+                gap: 10px; 
+                padding: 10px 0; 
+            }
+            .brand-identity { 
+                font-size: 1.4rem; 
+                letter-spacing: 4px; 
+            }
+            .nav-links { 
+                gap: 15px; 
+                flex-wrap: wrap; /* Si no caben los enlaces en una línea, bajan a la siguiente */
+                justify-content: center; 
+            }
+            .nav-links a { 
+                font-size: 0.6rem; 
+                letter-spacing: 2px; 
+            }
+
+            /* 2. Sección de Bienvenida (Hero) */
+            .hero-title { 
+                font-size: clamp(3rem, 10vw, 5rem) !important; /* Achica el título gigante */
+            }
+            .hero-motto { 
+                padding: 20px 30px; /* Reduce el colchón del lema */
+            }
+            .hero-motto p { 
+                font-size: 1.4rem; 
+            }
+            header.full-screen-hero p { 
+                font-size: 0.9rem !important; 
+                padding: 0 10px; 
+            }
+
+            /* 3. Catálogo de Productos (Grid) */
+            .product-grid { 
+                grid-template-columns: 1fr; /* Pasa de 3 columnas horizontales a 1 columna vertical */
+                gap: 40px; 
+                padding: 60px 0; 
+            }
+            .product-card { 
+                padding: 40px 20px; 
+            }
+            .product-name { 
+                font-size: 1.8rem; 
+            }
+            
+            /* 4. Glosario Técnico */
+            .glossary-grid { 
+                grid-template-columns: 1fr 1fr; /* Pasa de 4 columnas a un cómodo grid de 2x2 */
+                gap: 15px; 
+                padding: 40px 0; 
+            }
+
+            /* 5. Bloque de Mantenimiento */
+            .maintenance-block { 
+                flex-direction: column; /* Coloca la imagen arriba y los textos abajo */
+                padding: 60px 20px; 
+                text-align: center; 
+            }
+            .maint-image { 
+                padding-right: 0; 
+                margin-bottom: 40px; 
+            }
+            .maint-content { 
+                padding-left: 0; 
+            }
+            .maint-content h2 { 
+                font-size: 2.2rem; 
+            }
+            .maint-content p { 
+                font-size: 0.95rem; 
+            }
+
+            /* 6. Adaptación de la Ventana del Chatbot */
+            #chat-window { 
+                width: calc(100vw - 40px); /* Ocupa casi todo el ancho del móvil */
+                height: 450px; 
+                right: -10px; 
+                bottom: 110px; 
+            }
+            #mgg-chat-fixed {
+                /* Cambié el círculo del chat a clase en mi código anterior, 
+                pero aplicando esto a tu ID actual reducirá su tamaño en móvil */
+                transform: scale(0.85); 
+                right: 15px;
+                bottom: 15px;
+            }
+            
+            /* Títulos generales de secciones */
+            .section-header h2 { 
+                font-size: 2.2rem; 
+            }
+        }
+
+        /* Ajuste extremo para teléfonos muy pequeños (Pantallas verticales como iPhone SE) */
+        @media (max-width: 480px) {
+            .glossary-grid { 
+                grid-template-columns: 1fr; /* El glosario pasa a una sola columna */
+            }
+            .hero-title { 
+                font-size: 2.5rem !important; 
+            }
+        }
+    </style>
+    <a href="{{ url_for('index') }}" class="back-btn-fixed" title="VOLVER AL HUB GLOBAL">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+        </svg>
+    </a>
+    <header class="hero">
+        <span class="hero-subtitle">Compact Excellence // MGG Corp</span>
+        <h1 class="hero-title">Mini-Robot</h1>
+        <div class="image-container">
+            <div class="white-circle"></div>
+            <img src="{{ url_for('static', filename='mini-robot.png') }}" alt="MGG Mini-Robot Alpha" class="hero-img">
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="section-padding">
+            <div class="editorial-layout">
+                <div>
+                    <span class="eyebrow">Micro-Engineering</span>
+                    <h2 class="heading-large">La escala reducida de la perfección.</h2>
+                    <div class="rich-text">
+                        <p>El Mini-Robot de MGG es el testimonio de que la potencia no requiere grandes dimensiones. Diseñado para tareas de precisión en entornos confinados, esta unidad integra toda la potencia del ecosistema <b>Apple Silicon</b> en un chasis ultracompacto.</p>
+                        <p>Su sistema de navegación, desarrollado junto a <b>Logitech</b>, utiliza micro-sensores de proximidad que permiten una fluidez de movimiento sin precedentes en la industria biónica actual.</p>
+                    </div>
+                </div>
+                <div class="specs-grid">
+                    <div class="spec-item"><span class="spec-label">Core Unit</span><span class="spec-value">Apple M-Series Mini</span></div>
+                    <div class="spec-item"><span class="spec-label">Vision</span><span class="spec-value">Logitech Nano-Lens</span></div>
+                    <div class="spec-item"><span class="spec-label">Weight</span><span class="spec-value">1.2 kg Ultra-Light</span></div>
+                    <div class="spec-item"><span class="spec-label">Uptime</span><span class="spec-value">48 Hours Continuous</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="closure-text">
+            <h2>"Pequeño en tamaño, infinito en posibilidades."</h2>
+            <p class="rich-text" style="text-align: center;">Cada componente del Mini-Robot ha sido miniaturizado sin sacrificar la capacidad de respuesta táctica, permitiendo una integración total en el flujo de trabajo de MGG.</p>
+        </section>
+
+    </div>
+
+    <!-- MANTENIMIENTO: SE MANTIENE HUMANOIDE2.PNG COMO REFERENCIA TÉCNICA -->
+    <section class="maint-section">
+        <div class="container">
+            <div class="maint-flex">
+                <div class="maint-content">
+                    <span class="eyebrow">Technical Support</span>
+                    <h2 class="heading-large">Protocolo de Asistencia H-7</h2>
+                    <p class="rich-text">Aunque el Mini-Robot es autónomo, su soporte técnico se rige por los estándares de la serie Sentinel H-7, utilizando los mismos componentes de alta fidelidad de <b>Apple</b> y <b>Logitech</b></p>
+                    <ul class="maint-list">
+                        <li><span>Limpieza de micro-ópticas</span> <b>Semanal</b></li>
+                        <li><span>Recalibración de giroscopios</span> <b>Mensual</b></li>
+                        <li><span>Verificación de integridad de datos</span> <b>Diaria</b></li>
+                        <li><span>Actualización de firmware 6G</span> <b>Automática</b></li>
+                    </ul>
+                </div>
+                <div class="maint-image-wrap">
+                    <img src="{{ url_for('static', filename='humanoide2.png') }}" alt="Sentinel Engineering Support" class="maint-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #fdfdfd;">
+        <div class="container">
+            <div class="rich-text" style="column-count: 2; column-gap: 80px;">
+                <p>La versatilidad del Mini-Robot reside en su capacidad de comunicación enjambre. Múltiples unidades pueden coordinarse a través de la red Starlink para realizar tareas complejas que una unidad mayor no podría abordar en espacios reducidos. Esta inteligencia colectiva es procesada en tiempo real por el chip Apple integrado en cada unidad.</p>
+                <p>En el ámbito del arbitraje y soporte, estos robots actúan como "ojos móviles" adicionales, enviando señales de video de 16K a la base central de MGG mediante tecnología de transmisión de baja latencia de Logitech. Es la pieza que faltaba para completar el ecosistema de seguridad biónica de 2026.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">MGG CORPORATION</div>
+            <p style="margin-bottom: 30px; opacity: 0.6; font-size: 0.9rem;">Innovación a escala biónica para el multiverso.</p>
+            <p class="footer-copy">© 2026 MGG CORPORTATION | INNOVACION HACIA EL FUTURO</p>
+        </div>
+    </footer>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('blur-in');
+        });
+
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const destination = this.href;
+                if (destination && !destination.includes('#') && destination.includes(window.location.host)) {
+                    e.preventDefault(); 
+                    const transitionLayer = document.getElementById('mgg-transition');
+                    transitionLayer.classList.add('fade-out');
+                    document.body.style.filter = "blur(10px)";
+                    document.body.style.transition = "filter 0.5s ease";
+                    setTimeout(() => {
+                        window.location.href = destination;
+                    }, 700); 
+                }
+            });
+        });
+    </script>
+</body>
+</body>
+</html>

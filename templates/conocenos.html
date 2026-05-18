@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGG | CORPORATE HISTORY & DIRECTIVES</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@100;300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --charcoal: #0a0a0a;
+            --deep-slate: #121212;
+            --gold-accent: #c5a059;
+            --gold-soft: rgba(197, 160, 89, 0.1);
+            --creme-dirty: #f0ede5; /* Blanco crema sucio */
+            --forest-green: #1a2e1a; /* Verde bosque */
+            --eco-light: #2d5a2d; /* Verde claro eco */
+            --border-color: rgba(255, 255, 255, 0.08);
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--charcoal);
+            background: radial-gradient(circle at 50% 50%, var(--deep-slate) 0%, var(--charcoal) 100%);
+            color: #f5f5f5;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scanline Overlay */
+        body::before {
+            content: "";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 3px; z-index: 100; pointer-events: none; opacity: 0.2;
+        }
+
+        /* Botón Volver */
+        .nav-back-container {
+            position: fixed; top: 50px; left: 50px; z-index: 200;
+        }
+
+        .btn-back {
+            display: flex; align-items: center; gap: 15px; text-decoration: none;
+            color: var(--gold-accent); text-transform: uppercase; font-size: 0.7rem;
+            font-weight: 800; letter-spacing: 4px; padding: 12px 25px;
+            border: 1px solid var(--gold-accent); transition: var(--transition-smooth);
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(10px);
+        }
+
+        .btn-back:hover {
+            background: var(--gold-accent); color: #000;
+            box-shadow: 0 0 30px var(--gold-soft); transform: translateX(-5px);
+        }
+
+        /* Hero */
+        .hero-section {
+            height: 70vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+
+        .section-tag {
+            color: var(--gold-accent); text-transform: uppercase; letter-spacing: 12px;
+            font-size: 0.8rem; margin-bottom: 30px; font-weight: 300;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif; font-size: clamp(3rem, 10vw, 7.5rem);
+            font-weight: 900; line-height: 1; margin-bottom: 20px;
+        }
+
+        /* Contador Dinámico */
+        .trust-counter-box {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--border-color);
+            padding: 25px 50px; margin-top: 30px; border-radius: 2px;
+        }
+        #trust-number { font-size: 3rem; font-weight: 900; color: var(--gold-accent); letter-spacing: 2px; }
+        .trust-label { font-size: 0.6rem; letter-spacing: 5px; color: #666; text-transform: uppercase; margin-top: 10px; }
+
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 0 5% 100px; }
+
+        .grid-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 80px; margin-top: 80px; }
+
+        .history-column { font-size: 1.1rem; line-height: 1.9; color: #aaa; font-weight: 300; }
+        .history-column p { margin-bottom: 35px; text-align: justify; }
+        .highlight { color: var(--gold-accent); font-weight: 600; }
+
+        /* Métricas Falsas */
+        .live-metrics {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 50px;
+        }
+        .metric-card {
+            background: rgba(255,255,255,0.02); border: 1px solid #222; padding: 20px; border-radius: 4px;
+            position: relative; overflow: hidden;
+        }
+        .metric-title { font-size: 0.55rem; color: #555; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; display: block; }
+        .metric-value { font-family: monospace; color: var(--gold-accent); font-size: 1.5rem; font-weight: bold; }
+
+        /* Cronología */
+        .timeline { margin: 60px 0; border-left: 1px solid var(--border-color); padding-left: 40px; }
+        .timeline-item { margin-bottom: 50px; position: relative; }
+        .timeline-item::before {
+            content: ""; position: absolute; left: -45px; top: 8px;
+            width: 11px; height: 11px; background: var(--gold-accent); border-radius: 50%;
+            box-shadow: 0 0 15px var(--gold-accent);
+        }
+        .year { font-weight: 900; color: var(--gold-accent); font-size: 0.8rem; letter-spacing: 4px; }
+        .event-title { display: block; font-family: 'Playfair Display'; font-size: 1.6rem; color: #fff; margin: 8px 0; }
+        .event-desc { font-size: 0.95rem; color: #777; line-height: 1.6; }
+
+        /* Directivas en Crema Sucio */
+        .sidebar-module {
+            background: var(--creme-dirty);
+            padding: 50px; position: sticky; top: 120px; height: fit-content;
+            color: #1a1a1a;
+            box-shadow: 25px 25px 0px var(--gold-accent);
+        }
+        .module-title {
+            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 6px;
+            color: #000; border-bottom: 2px solid #000;
+            padding-bottom: 15px; margin-bottom: 35px; display: block; font-weight: 900;
+        }
+        .directive-item { margin-bottom: 30px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 20px; }
+        .directive-num { color: #8e6d2f; font-weight: 900; font-size: 0.9rem; margin-right: 12px; }
+        .directive-text { font-size: 0.95rem; color: #333; line-height: 1.6; font-weight: 600; }
+
+        /* Imagen Work */
+        .image-container { margin: 80px 0; border: 1px solid var(--border-color); padding: 15px; background: rgba(255,255,255,0.01); }
+        .image-container img { width: 100%; height: auto; filter: grayscale(0.8) contrast(1.1); transition: 0.8s; }
+        .image-container:hover img { filter: grayscale(0) contrast(1); }
+        .image-caption { font-size: 0.65rem; color: #444; text-transform: uppercase; letter-spacing: 4px; margin-top: 20px; text-align: center; font-weight: 600; }
+
+        /* SECCIÓN PROPOSITO ECO */
+        .eco-section {
+            background: var(--forest-green);
+            padding: 100px 80px; margin: 120px 0; border-left: 15px solid var(--eco-light);
+            position: relative;
+        }
+        .eco-section h2 { font-family: 'Playfair Display'; font-size: 3.5rem; color: #fff; margin-bottom: 15px; }
+        .eco-section h3 { font-size: 0.85rem; letter-spacing: 8px; color: var(--eco-light); text-transform: uppercase; margin-bottom: 45px; font-weight: 900; }
+        
+        .btn-eco {
+            display: inline-block; padding: 22px 60px; background: var(--eco-light);
+            color: #fff; text-decoration: none; text-transform: uppercase;
+            font-weight: 900; font-size: 0.8rem; letter-spacing: 5px;
+            position: relative; overflow: hidden; transition: 0.5s; border: none; cursor: pointer;
+        }
+        .btn-eco::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transform: skewX(-30deg); transition: 0.6s;
+        }
+        .btn-eco:hover::after { left: 150%; }
+        .btn-eco:hover { background: #3d7a3d; transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.4); }
+
+        footer { padding: 120px 5%; text-align: center; opacity: 0.3; font-size: 0.6rem; letter-spacing: 6px; border-top: 1px solid var(--border-color); }
+
+        /* Overlay de Transición */
+        #transition-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 1000; display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        #transition-overlay.hidden { opacity: 0; visibility: hidden; }
+
+        .specs-table-wrapper { 
+            width: 100%; 
+            overflow-x: auto; 
+        }
+        .specs-table { 
+            white-space: nowrap; /* Evita que los textos se partan en dos líneas */
+        }
+
+        /* ==========================================================================
+        --- CONFIGURACIÓN RESPONSIVA EXCLUSIVA PARA MÓVILES Y TABLETS ---
+        ========================================================================== */
+        @media (max-width: 992px) {
+            :root { 
+                --nav-height: 80px; /* Reducimos la altura del menú para ganar pantalla */
+            }
+            
+            /* 1. Menú de Navegación */
+            .nav-content { 
+                flex-direction: column; /* Apila el logo arriba y los enlaces abajo */
+                gap: 10px; 
+                padding: 10px 0; 
+            }
+            .brand-identity { 
+                font-size: 1.4rem; 
+                letter-spacing: 4px; 
+            }
+            .nav-links { 
+                gap: 15px; 
+                flex-wrap: wrap; /* Si no caben los enlaces en una línea, bajan a la siguiente */
+                justify-content: center; 
+            }
+            .nav-links a { 
+                font-size: 0.6rem; 
+                letter-spacing: 2px; 
+            }
+
+            /* 2. Sección de Bienvenida (Hero) */
+            .hero-title { 
+                font-size: clamp(3rem, 10vw, 5rem) !important; /* Achica el título gigante */
+            }
+            .hero-motto { 
+                padding: 20px 30px; /* Reduce el colchón del lema */
+            }
+            .hero-motto p { 
+                font-size: 1.4rem; 
+            }
+            header.full-screen-hero p { 
+                font-size: 0.9rem !important; 
+                padding: 0 10px; 
+            }
+
+            /* 3. Catálogo de Productos (Grid) */
+            .product-grid { 
+                grid-template-columns: 1fr; /* Pasa de 3 columnas horizontales a 1 columna vertical */
+                gap: 40px; 
+                padding: 60px 0; 
+            }
+            .product-card { 
+                padding: 40px 20px; 
+            }
+            .product-name { 
+                font-size: 1.8rem; 
+            }
+            
+            /* 4. Glosario Técnico */
+            .glossary-grid { 
+                grid-template-columns: 1fr 1fr; /* Pasa de 4 columnas a un cómodo grid de 2x2 */
+                gap: 15px; 
+                padding: 40px 0; 
+            }
+
+            /* 5. Bloque de Mantenimiento */
+            .maintenance-block { 
+                flex-direction: column; /* Coloca la imagen arriba y los textos abajo */
+                padding: 60px 20px; 
+                text-align: center; 
+            }
+            .maint-image { 
+                padding-right: 0; 
+                margin-bottom: 40px; 
+            }
+            .maint-content { 
+                padding-left: 0; 
+            }
+            .maint-content h2 { 
+                font-size: 2.2rem; 
+            }
+            .maint-content p { 
+                font-size: 0.95rem; 
+            }
+
+            /* 6. Adaptación de la Ventana del Chatbot */
+            #chat-window { 
+                width: calc(100vw - 40px); /* Ocupa casi todo el ancho del móvil */
+                height: 450px; 
+                right: -10px; 
+                bottom: 110px; 
+            }
+            #mgg-chat-fixed {
+                /* Cambié el círculo del chat a clase en mi código anterior, 
+                pero aplicando esto a tu ID actual reducirá su tamaño en móvil */
+                transform: scale(0.85); 
+                right: 15px;
+                bottom: 15px;
+            }
+            
+            /* Títulos generales de secciones */
+            .section-header h2 { 
+                font-size: 2.2rem; 
+            }
+        }
+
+        /* Ajuste extremo para teléfonos muy pequeños (Pantallas verticales como iPhone SE) */
+        @media (max-width: 480px) {
+            .glossary-grid { 
+                grid-template-columns: 1fr; /* El glosario pasa a una sola columna */
+            }
+            .hero-title { 
+                font-size: 2.5rem !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="transition-overlay">
+        <div style="font-family: 'Playfair Display'; color: var(--gold-accent); letter-spacing: 12px; font-size: 1.8rem; font-weight: 900;">MGG DECRYPTING</div>
+    </div>
+
+    <div class="nav-back-container">
+        <a href="/" class="btn-back" id="back-link">
+            <i class="fas fa-chevron-left"></i> Volver al Archivo
+        </a>
+    </div>
+
+    <header class="hero-section">
+        <span class="section-tag">Historical Dossier & Ethics Code</span>
+        <h1>NUESTRA<br>GÉNESIS</h1>
+        
+        <div class="trust-counter-box">
+            <div id="trust-number">150.643</div>
+            <div class="trust-label">Niveles de Confianza Neural Global</div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="grid-layout">
+            <div class="history-column">
+                <!-- Métricas Dinámicas -->
+                <div class="live-metrics">
+                    <div class="metric-card">
+                        <span class="metric-title">CPU Load (M3 Grid)</span>
+                        <div class="metric-value" id="cpu-val">31.2%</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-title">Integridad de Red</span>
+                        <div class="metric-value" id="lat-val">99.98%</div>
+                    </div>
+                </div>
+
+                <p>
+                    En el corazón de MGG Corporation reside un compromiso inquebrantable con la <span class="highlight">Excelencia Estructural</span>. Desde 2012, hemos navegado las fronteras de lo posible, integrando algoritmos de aprendizaje profundo en chasis de aleación de titanio y polímeros sintéticos.
+                </p>
+
+                <!-- Cronología Reintegrada -->
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="year">2012</span>
+                        <span class="event-title">Protocolo Cero</span>
+                        <p class="event-desc">Fundación de MGG en un búnker de investigación en los suburbios de Londres.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="year">2016</span>
+                        <span class="event-title">Sincronización Neural</span>
+                        <p class="event-desc">Primer enlace exitoso entre un procesador de silicio y tejido biónico sintético.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="year">2023</span>
+                        <span class="event-title">Arquitectura M3</span>
+                        <p class="event-desc">Integración exclusiva de núcleos Apple Silicon para la gestión de unidades autónomas.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="year">2026</span>
+                        <span class="event-title">Multiverso MGG</span>
+                        <p class="event-desc">Expansión global del Nodo Maestro hacia la autoconsciencia asistida.</p>
+                    </div>
+                </div>
+
+                <div class="image-container">
+                    <img src="static/work.png" alt="MGG Workplace" onerror="this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200'">
+                    <div class="image-caption">Registro 4.09: Unidad de Ensamblaje Estructural - Nivel Omega</div>
+                </div>
+
+                <h2 style="font-family: 'Playfair Display'; font-size: 2.8rem; margin: 50px 0 25px;">Proyecto Icarus: El Fin de la Latencia</h2>
+                <p>
+                    Nuestra división de proyectos especiales está finalizando el <span class="highlight">Proyecto Icarus</span>, una flota de satélites autónomos diseñados para proporcionar enlace neural global constante. Esto permitirá que cualquier unidad MGG opere con el 100% de su capacidad en cualquier punto del globo.
+                </p>
+
+                <p>
+                    Icarus no es solo una red de comunicación; es el sistema nervioso de la próxima década, donde la información fluye a la velocidad del pensamiento puro.
+                </p>
+            </div>
+
+            <aside>
+                <div class="sidebar-module">
+                    <span class="module-title">Directivas Éticas</span>
+                    
+                    <div class="directive-item">
+                        <span class="directive-num">01.</span>
+                        <p class="directive-text">La Unidad nunca priorizará la conservación individual sobre la integridad del Nodo Central.</p>
+                    </div>
+                    <div class="directive-item">
+                        <span class="directive-num">02.</span>
+                        <p class="directive-text">La latencia es el único pecado. Toda respuesta debe ser inmediata y precisa.</p>
+                    </div>
+                    <div class="directive-item">
+                        <span class="directive-num">03.</span>
+                        <p class="directive-text">La forma biónica es sagrada y debe mantenerse libre de degradación orgánica.</p>
+                    </div>
+                    <div class="directive-item">
+                        <span class="directive-num">04.</span>
+                        <p class="directive-text">MGG Corporation mantiene soberanía absoluta sobre todo dato generado por el Multiverso.</p>
+                    </div>
+                    <div class="directive-item">
+                        <span class="directive-num">05.</span>
+                        <p class="directive-text">Toda mejora sistémica es obligatoria y no requiere consentimiento de la unidad.</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- SECCIÓN PROPOSITO ECO -->
+        <section class="eco-section">
+            <h3>Mejorando el Ecosistema</h3>
+            <h2>PROPOSITO ECO</h2>
+            <p style="color: #bbb; max-width: 650px; margin-bottom: 45px; font-weight: 300; line-height: 1.8; font-size: 1.1rem;">
+                En MGG no solo construimos máquinas; regeneramos el entorno. Nuestras unidades de clase orgánica están programadas para detectar y neutralizar contaminantes plásticos durante sus misiones, devolviendo la pureza a la biosfera mediante procesos de nanofiltración integrados.
+            </p>
+            <a href="/ecologico" class="btn-eco">SABER MAS</a>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 MGG CORPORATION | INNOVACION HACIA EL FUTURO
+    </footer>
+
+    <script>
+        // Transición de carga
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById('transition-overlay').classList.add('hidden');
+            }, 800);
+        };
+
+        // Contador de Confianza (150.643 + 3375 cada 5 seg)
+        let count = 150643;
+        const countEl = document.getElementById('trust-number');
+        
+        setInterval(() => {
+            count += 3375;
+            countEl.innerText = count.toLocaleString('es-ES'); // Formato con puntos
+        }, 5000);
+
+        // Métricas fluctuantes
+        setInterval(() => {
+            const cpu = (Math.random() * 10 + 25).toFixed(1);
+            const integrity = (Math.random() * 0.05 + 99.93).toFixed(2);
+            document.getElementById('cpu-val').innerText = cpu + "%";
+            document.getElementById('lat-val').innerText = integrity + "%";
+        }, 3000);
+
+        // Transición de salida
+        document.getElementById('back-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('transition-overlay').classList.remove('hidden');
+            setTimeout(() => { window.location.href = "/"; }, 800);
+        });
+    </script>
+</body>
+</html>

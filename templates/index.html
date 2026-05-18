@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGG MULTIVERSE | ARCHIVO TÉCNICO TOTAL</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --charcoal: #0a0a0a;
+            --deep-slate: #121212;
+            --slate-light: #1c1c1c;
+            --gold-accent: #c5a059;
+            --gold-dark: #8e6d2f;
+            --gold-soft: rgba(197, 160, 89, 0.3);
+            --gold-ghost: rgba(197, 160, 89, 0.05);
+            --soft-white: #f5f5f5;
+            --text-muted: #777777;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --nav-height: 100px;
+            --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- TRANSICIÓN CORPORATIVA MGG --- */
+        #mgg-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #c5a059, #8e6d2f);
+            z-index: 999999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            pointer-events: none;
+        }
+        #mgg-overlay.active { transform: translateY(0); pointer-events: all; }
+        #mgg-overlay.hidden { transform: translateY(-100%); }
+        
+        .overlay-logo { 
+            width: 120px; margin-bottom: 20px; filter: brightness(0); opacity: 0;
+            transform: translateY(20px); transition: all 0.5s ease 0.2s;
+        }
+        #mgg-overlay.active .overlay-logo { opacity: 1; transform: translateY(0); }
+
+        .loader-bar {
+            width: 200px; height: 1px; background: rgba(0,0,0,0.1); position: relative; overflow: hidden;
+        }
+        .loader-bar::after {
+            content: ''; position: absolute; left: -100%; width: 100%; height: 100%;
+            background: #000; animation: loading 1.5s infinite;
+        }
+        @keyframes loading { 100% { left: 100%; } }
+
+        html, body {
+            cursor: url("{{ url_for('static', filename='puntero.png') }}") 0 0, auto !important;
+            background-color: var(--charcoal);
+            background: radial-gradient(circle at 50% 50%, var(--deep-slate) 0%, var(--charcoal) 100%);
+            color: var(--soft-white);
+            font-family: 'Inter', sans-serif;
+            margin: 0; padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        * { box-sizing: border-box; }
+        .container-wide { width: 90%; max-width: 1700px; margin: 0 auto; }
+
+        /* --- NAVEGACIÓN --- */
+        nav.corporate-header {
+            position: fixed; top: 0; width: 100%; height: var(--nav-height);
+            display: flex; justify-content: center; align-items: center;
+            background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--border-color); z-index: 9999;
+        }
+        .nav-content { width: 90%; display: flex; justify-content: space-between; align-items: center; }
+        .brand-identity { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 2rem; letter-spacing: 8px; color: var(--gold-accent); text-decoration: none; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 45px; }
+        .nav-links a { text-decoration: none; color: var(--soft-white); text-transform: uppercase; font-size: 0.7rem; font-weight: 800; letter-spacing: 5px; transition: var(--transition-smooth); }
+        .nav-links a:hover { color: var(--gold-accent); }
+
+        /* --- HERO --- */
+        header.full-screen-hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero-overline { font-size: 0.8rem; letter-spacing: 15px; color: var(--gold-accent); text-transform: uppercase; margin-bottom: 30px; font-weight: 900; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(5rem, 12vw, 10rem); font-weight: 900; line-height: 0.8; letter-spacing: -5px; margin-bottom: 45px; }
+        .hero-motto { padding: 40px 110px; border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); background: linear-gradient(90deg, transparent, var(--gold-ghost), transparent); margin-bottom: 40px; }
+        .hero-motto p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2.6rem; color: var(--soft-white); margin: 0; }
+
+        /* --- PRODUCT GRID --- */
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 70px; padding: 120px 0; }
+        .product-card { background: var(--slate-light); padding: 80px 40px; border: 1px solid var(--border-color); text-align: center; transition: var(--transition-smooth); }
+        .product-card:hover { border-color: var(--gold-accent); transform: translateY(-15px); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .product-card img { width: 100%; max-height: 350px; object-fit: contain; margin-bottom: 40px; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.5)); transition: var(--transition-smooth); }
+        .product-card:hover img { transform: scale(1.05); }
+        .product-name { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 25px; }
+        .btn-luxury { display: inline-block; padding: 20px 50px; border: 1px solid var(--gold-accent); color: var(--gold-accent); text-decoration: none; text-transform: uppercase; font-weight: 900; letter-spacing: 4px; font-size: 0.7rem; transition: var(--transition-smooth); }
+        .btn-luxury:hover { background: var(--gold-accent); color: #000; }
+
+        /* --- MATRIZ TÉCNICA --- */
+        .specs-section { padding: 120px 0; border-top: 1px solid var(--border-color); }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 4rem; color: #fff; }
+        
+        .specs-table { width: 100%; border-collapse: collapse; margin-top: 40px; background: rgba(255,255,255,0.01); }
+        .specs-table th { padding: 25px; text-align: left; border-bottom: 2px solid var(--gold-accent); color: var(--gold-accent); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; }
+        .specs-table td { padding: 20px; border-bottom: 1px solid var(--border-color); color: #888; font-size: 0.9rem; }
+        .specs-table tr:hover { background: rgba(197, 160, 89, 0.05); }
+
+        /* --- GLOSARIO --- */
+        .glossary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; padding: 80px 0; }
+        .glossary-card { padding: 30px; border-left: 1px solid var(--gold-accent); background: rgba(255,255,255,0.02); transition: 0.3s; }
+        .glossary-card:hover { background: var(--gold-ghost); border-left-width: 5px; }
+        .glossary-card h4 { color: var(--gold-accent); text-transform: uppercase; margin-bottom: 15px; font-size: 0.8rem; letter-spacing: 2px; }
+        .glossary-card p { font-size: 0.85rem; color: #777; line-height: 1.6; }
+
+        /* --- BLOQUE MANTENIMIENTO --- */
+        .maintenance-block { background: #fff; color: #000; padding: 150px 0; display: flex; align-items: center; margin-top: 100px; }
+        .maint-image { flex: 1; text-align: right; padding-right: 80px; }
+        .maint-image img { width: 100%; max-width: 600px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1)); }
+        .maint-content { flex: 1; padding-left: 80px; max-width: 700px; }
+        .maint-content h2 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 30px; line-height: 1.1; }
+        .maint-content p { font-size: 1.1rem; color: #444; margin-bottom: 40px; }
+
+        /* --- LOGS DEL SISTEMA --- */
+        .system-logs { padding: 60px 0; font-family: 'Courier New', Courier, monospace; font-size: 0.75rem; color: #444; border-top: 1px solid var(--border-color); }
+        .log-entry { margin-bottom: 5px; opacity: 0.5; }
+
+        /* --- CHATBOT (SISTEMA FIJO) --- */
+        #mgg-chat-fixed { position: fixed; bottom: 30px; right: 30px; z-index: 10000; }
+        #chat-circle { width: 100px; height: 100px; cursor: pointer; transition: transform 0.3s; }
+        #chat-circle img { width: 100%; height: 100%; object-fit: contain; }
+        #chat-window { 
+            display: none; position: absolute; bottom: 120px; right: 0; width: 380px; height: 550px; 
+            background: #0a0a0a; border: 1px solid var(--gold-accent); border-radius: 15px; 
+            flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+        #chat-header { background: var(--gold-accent); color: #000; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; }
+        #chat-messages { flex: 1; padding: 20px; overflow-y: auto; background: #050505; display: flex; flex-direction: column; gap: 15px; }
+        
+        .bubble { padding: 12px 18px; border-radius: 10px; font-size: 13px; max-width: 85%; line-height: 1.4; }
+        .bot { background: rgba(197, 160, 89, 0.1); color: var(--gold-accent); align-self: flex-start; border-left: 2px solid var(--gold-accent); }
+        .user { background: #222; color: #fff; align-self: flex-end; }
+
+        .option-btn { background: none; border: 1px solid var(--gold-soft); color: var(--gold-accent); padding: 8px 15px; border-radius: 5px; cursor: pointer; text-align: left; font-size: 12px; transition: 0.3s; margin-top: 5px; width: fit-content; }
+        .option-btn:hover { background: var(--gold-accent); color: #000; }
+
+        #chat-input-row { 
+            background: #0a0a0a; padding: 15px; border-top: 1px solid rgba(197, 160, 89, 0.2); 
+            display: flex; align-items: center; gap: 10px;
+        }
+        #chat-user-input { 
+            flex: 1; background: #fff; border: none; border-radius: 4px; padding: 10px 15px; 
+            color: #333; font-size: 14px; outline: none;
+        }
+        .send-arrow { color: var(--gold-accent); font-size: 1.5rem; cursor: pointer; transition: transform 0.2s; display: flex; align-items: center; }
+
+        footer { padding: 120px 0; text-align: center; border-top: 1px solid var(--border-color); }
+        .footer-brand { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold-accent); letter-spacing: 10px; margin-bottom: 20px; }
+    
+    .specs-table-wrapper { 
+        width: 100%; 
+        overflow-x: auto; 
+    }
+    .specs-table { 
+        white-space: nowrap; /* Evita que los textos se partan en dos líneas */
+    }
+
+        /* ==========================================================================
+    --- CONFIGURACIÓN RESPONSIVA EXCLUSIVA PARA MÓVILES Y TABLETS ---
+    ========================================================================== */
+    @media (max-width: 992px) {
+        :root { 
+            --nav-height: 80px; /* Reducimos la altura del menú para ganar pantalla */
+        }
+        
+        /* 1. Menú de Navegación */
+        .nav-content { 
+            flex-direction: column; /* Apila el logo arriba y los enlaces abajo */
+            gap: 10px; 
+            padding: 10px 0; 
+        }
+        .brand-identity { 
+            font-size: 1.4rem; 
+            letter-spacing: 4px; 
+        }
+        .nav-links { 
+            gap: 15px; 
+            flex-wrap: wrap; /* Si no caben los enlaces en una línea, bajan a la siguiente */
+            justify-content: center; 
+        }
+        .nav-links a { 
+            font-size: 0.6rem; 
+            letter-spacing: 2px; 
+        }
+
+        /* 2. Sección de Bienvenida (Hero) */
+        .hero-title { 
+            font-size: clamp(3rem, 10vw, 5rem) !important; /* Achica el título gigante */
+        }
+        .hero-motto { 
+            padding: 20px 30px; /* Reduce el colchón del lema */
+        }
+        .hero-motto p { 
+            font-size: 1.4rem; 
+        }
+        header.full-screen-hero p { 
+            font-size: 0.9rem !important; 
+            padding: 0 10px; 
+        }
+
+        /* 3. Catálogo de Productos (Grid) */
+        .product-grid { 
+            grid-template-columns: 1fr; /* Pasa de 3 columnas horizontales a 1 columna vertical */
+            gap: 40px; 
+            padding: 60px 0; 
+        }
+        .product-card { 
+            padding: 40px 20px; 
+        }
+        .product-name { 
+            font-size: 1.8rem; 
+        }
+        
+        /* 4. Glosario Técnico */
+        .glossary-grid { 
+            grid-template-columns: 1fr 1fr; /* Pasa de 4 columnas a un cómodo grid de 2x2 */
+            gap: 15px; 
+            padding: 40px 0; 
+        }
+
+        /* 5. Bloque de Mantenimiento */
+        .maintenance-block { 
+            flex-direction: column; /* Coloca la imagen arriba y los textos abajo */
+            padding: 60px 20px; 
+            text-align: center; 
+        }
+        .maint-image { 
+            padding-right: 0; 
+            margin-bottom: 40px; 
+        }
+        .maint-content { 
+            padding-left: 0; 
+        }
+        .maint-content h2 { 
+            font-size: 2.2rem; 
+        }
+        .maint-content p { 
+            font-size: 0.95rem; 
+        }
+
+        /* 6. Adaptación de la Ventana del Chatbot */
+        #chat-window { 
+            width: calc(100vw - 40px); /* Ocupa casi todo el ancho del móvil */
+            height: 450px; 
+            right: -10px; 
+            bottom: 110px; 
+        }
+        #mgg-chat-fixed {
+            /* Cambié el círculo del chat a clase en mi código anterior, 
+            pero aplicando esto a tu ID actual reducirá su tamaño en móvil */
+            transform: scale(0.85); 
+            right: 15px;
+            bottom: 15px;
+        }
+        
+        /* Títulos generales de secciones */
+        .section-header h2 { 
+            font-size: 2.2rem; 
+        }
+    }
+
+    /* Ajuste extremo para teléfonos muy pequeños (Pantallas verticales como iPhone SE) */
+    @media (max-width: 480px) {
+        .glossary-grid { 
+            grid-template-columns: 1fr; /* El glosario pasa a una sola columna */
+        }
+        .hero-title { 
+            font-size: 2.5rem !important; 
+        }
+    }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY DE CARGA / TRANSICIÓN -->
+    <div id="mgg-overlay">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="overlay-logo" alt="MGG Logo">
+        <div class="loader-bar"></div>
+    </div>
+
+    <nav class="corporate-header">
+        <div class="nav-content">
+            <a href="/" class="brand-identity">MGG CORP.</a>
+            <div class="nav-links">
+                <a href="#hub">INICIO</a>
+                <a href="/humanoide">SENTINEL</a>
+                <a href="/mini_robot">MINI</a>
+                <a href="/animal">ANIMAL</a>
+                <a href="/conocenos">conocenos</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="full-screen-hero">
+        <span class="hero-overline">Engineering the Bionic Multiverse // 2026</span>
+        <h1 class="hero-title">MGG CORPORATION</h1>
+        <div class="hero-motto"><p>"SOMOS LO QUE IMAGINAMOS SER"</p></div>
+        <p style="max-width: 800px; color: var(--text-muted); font-size: 1.1rem; line-height: 1.6;">
+            Infraestructura técnica para activos biónicos de nueva generación. 
+            Potenciados por Apple Silicon M3 y sistemas de precisión Logitech.
+        </p>
+    </header>
+
+    <div class="container-wide">
+        <!-- GRID DE PRODUCTOS -->
+        <section id="hub" class="product-grid">
+            <article class="product-card">
+                <span class="hero-overline" style="font-size: 0.6rem; letter-spacing: 5px;">Sentinel Class</span>
+                <img src="{{ url_for('static', filename='humanoide.png') }}">
+                <h2 class="product-name">Sentinel H-7</h2>
+                <a href="/humanoide" class="btn-luxury">VER DOSSIER</a>
+            </article>
+
+            <article class="product-card">
+                <span class="hero-overline" style="font-size: 0.6rem; letter-spacing: 5px;">Nano Tech</span>
+                <img src="{{ url_for('static', filename='mini-robot.png') }}">
+                <h2 class="product-name">Mini Robot</h2>
+                <a href="/mini_robot" class="btn-luxury">VER DOSSIER</a>
+            </article>
+
+            <article class="product-card">
+                <span class="hero-overline" style="font-size: 0.6rem; letter-spacing: 5px;">Bio-Mimetic</span>
+                <img src="{{ url_for('static', filename='animal-robot.png') }}">
+                <h2 class="product-name">The Animal</h2>
+                <a href="/animal" class="btn-luxury">VER DOSSIER</a>
+            </article>
+        </section>
+
+        <!-- MATRIZ DE CUMPLIMIENTO -->
+        <section id="compliance" class="specs-section">
+            <div class="section-header">
+                <h2>Technical Compliance Matrix</h2>
+            </div>
+            <div class="specs-table-wrapper">
+                <table class="specs-table">
+                    <thead>
+                        <tr>
+                            <th>Unidad ID</th>
+                            <th>Núcleo Procesador</th>
+                            <th>Sistema Óptico</th>
+                            <th>Material Chasis</th>
+                            <th>Kernel Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>SNTL-H7-ALPHA</td><td>Apple M3 Neural Hub</td><td>Logitech Predator 16K</td><td>Cerámica Líquida</td><td>Active</td></tr>
+                        <tr><td>SNTL-H7-BETA</td><td>Apple M3 Neural Hub</td><td>Logitech Predator 16K</td><td>Cerámica Líquida</td><td>Operational</td></tr>
+                        <tr><td>MINI-V2-001</td><td>Apple M3 Nano Core</td><td>Logitech Micro-Lens</td><td>Polímero Reforzado</td><td>Active</td></tr>
+                        <tr><td>ANIM-BIO-001</td><td>Apple M3 Bio-Kernel</td><td>Logitech LiDAR Array</td><td>Fibra de Carbono</td><td>Operational</td></tr>
+                        <tr><td>SNTL-H7-SIGMA</td><td>Apple M3 Neural Hub</td><td>Logitech Predator 16K</td><td>Cerámica Líquida</td><td>Standby</td></tr>
+                        <tr><td>ANIM-BIO-002</td><td>Apple M3 Bio-Kernel</td><td>Logitech LiDAR Array</td><td>Fibra de Carbono</td><td>Active</td></tr>
+                        <tr><td>MINI-V2-002</td><td>Apple M3 Nano Core</td><td>Logitech Micro-Lens</td><td>Polímero Reforzado</td><td>Updating</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- GLOSARIO -->
+        <section class="glossary-grid">
+            <div class="glossary-card"><h4>Unified Memory</h4><p>Arquitectura de memoria compartida sin latencia para cálculos biónicos masivos.</p></div>
+            <div class="glossary-card"><h4>LiDAR Array</h4><p>Mapeo 3D constante del entorno en tiempo real con precisión milimétrica.</p></div>
+            <div class="glossary-card"><h4>Dermis Cerámica</h4><p>Capa exterior autorreparable a nivel molecular mediante nanobots integrados.</p></div>
+            <div class="glossary-card"><h4>Starlink 6G</h4><p>Conexión satelital permanente con latencia inferior a 2ms en cualquier punto global.</p></div>
+            <div class="glossary-card"><h4>Bio-Actuators</h4><p>Motores de torsión fluida que imitan la elasticidad del tejido muscular orgánico.</p></div>
+            <div class="glossary-card"><h4>Neural-OS</h4><p>Kernel de sistema operativo optimizado específicamente para arquitectura Silicon M3.</p></div>
+            <div class="glossary-card"><h4>Predator Lens</h4><p>Óptica Logitech de alta frecuencia capaz de ver en el espectro infrarrojo térmico.</p></div>
+            <div class="glossary-card"><h4>Omega Enclave</h4><p>Protocolo de seguridad de hardware para garantizar directivas éticas inalterables.</p></div>
+        </section>
+
+        <!-- LOGS -->
+        <section class="system-logs">
+            <div class="log-entry">[LOG_START] --- Actualización Neural M3 v.2.0.4 aplicada exitosamente.</div>
+            <div class="log-entry">[LOG_UPDATE] --- Calibración óptica Logitech Sentinel Alpha completada al 100%.</div>
+            <div class="log-entry">[LOG_UPDATE] --- Despliegue de flota Mini-Robot en sector Londres activo.</div>
+            <div class="log-entry">[LOG_STATUS] --- Todos los núcleos MGG Multiverse operando en parámetros nominales.</div>
+        </section>
+    </div>
+
+    <!-- BLOQUE MANTENIMIENTO -->
+    <section class="maintenance-block">
+        <div class="maint-image">
+            <img src="{{ url_for('static', filename='humanoide2.png') }}">
+        </div>
+        <div class="maint-content">
+            <span style="color: #999; letter-spacing: 5px; font-weight: 800; font-size: 0.7rem;">PROTOCOL MOD.2</span>
+            <h2>Protocolo Sentinel</h2>
+            <p>Mantenimiento preventivo y calibración neural para unidades Sentinel clase élite.</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div style="border-left: 2px solid var(--gold-accent); padding-left: 15px;">
+                    <h4 style="font-size: 0.8rem; margin-bottom: 5px;">CALIBRACIÓN NEURAL</h4>
+                    <p style="font-size: 0.8rem; opacity: 0.6;">Ajuste de hilos en Apple M3 Silicon.</p>
+                </div>
+                <div style="border-left: 2px solid var(--gold-accent); padding-left: 15px;">
+                    <h4 style="font-size: 0.8rem; margin-bottom: 5px;">COLIMACIÓN ÓPTICA</h4>
+                    <p style="font-size: 0.8rem; opacity: 0.6;">Sincronización Logitech 16K Predator.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <div id="mgg-chat-fixed">
+        <div id="chat-circle" onclick="toggleChat()">
+            <img src="{{ url_for('static', filename='bot.png') }}" alt="Bot">
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <span>MGG Assistant</span>
+                <i class="fas fa-sync-alt" onclick="resetChat()" style="cursor:pointer;"></i>
+            </div>
+            <div id="chat-messages"></div>
+            <div id="chat-input-row">
+                <input type="text" id="chat-user-input" placeholder="Solicitar datos técnicos...">
+                <div class="send-arrow" onclick="sendManualMsg()">
+                    <i class="fas fa-caret-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-brand">MGG CORPORATION</div>
+        <p style="letter-spacing: 5px; opacity: 0.5; font-size: 0.7rem;">LONDRES • CUPERTINO • TOKIO • MADRID</p>
+        <p style="margin-top: 30px; opacity: 0.2; font-size: 0.6rem;">© 2026 MGG CORPORATION  | INNOVACION HACIA EL FUTURO</p>
+    </footer>
+
+    <script>
+        /* LÓGICA DE TRANSICIÓN MEJORADA */
+        window.addEventListener('load', () => {
+            // Quitar overlay al cargar la página
+            const overlay = document.getElementById('mgg-overlay');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 500);
+        });
+
+        // Interceptar todos los enlaces corporativos para animar salida
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const target = this.getAttribute('href');
+                // Solo si es un enlace interno y no una ancla
+                if (target && !target.startsWith('#') && !target.includes('mailto')) {
+                    e.preventDefault();
+                    const overlay = document.getElementById('mgg-overlay');
+                    overlay.classList.remove('hidden');
+                    overlay.classList.add('active');
+                    
+                    setTimeout(() => {
+                        window.location.href = target;
+                    }, 800); // Tiempo exacto de la transición CSS
+                }
+            });
+        });
+
+        /* CHATBOT LOGIC */
+        function toggleChat() {
+            const win = document.getElementById('chat-window');
+            win.style.display = (win.style.display === 'none' || win.style.display === '') ? 'flex' : 'none';
+        }
+
+        async function resetChat() {
+            document.getElementById('chat-messages').innerHTML = '';
+            loadOption('inicio');
+        }
+
+        async function loadOption(id) {
+            const res = await fetch('/get_response', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ id: id })
+            });
+            const data = await res.json();
+            renderResponse(data);
+        }
+
+        async function sendManualMsg() {
+            const input = document.getElementById('chat-user-input');
+            const text = input.value.trim();
+            if(!text) return;
+            const box = document.getElementById('chat-messages');
+            const u = document.createElement('div'); u.className = 'bubble user'; u.innerText = text;
+            box.appendChild(u);
+            input.value = '';
+            const res = await fetch('/get_response', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ message: text })
+            });
+            const data = await res.json();
+            renderResponse(data);
+        }
+
+        function renderResponse(data) {
+            const box = document.getElementById('chat-messages');
+            const b = document.createElement('div'); b.className = 'bubble bot'; b.innerHTML = data.text || data.response;
+            box.appendChild(b);
+            if(data.options) {
+                data.options.forEach(o => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn'; btn.innerText = o.label;
+                    btn.onclick = () => loadOption(o.id);
+                    box.appendChild(btn);
+                });
+            }
+            box.scrollTop = box.scrollHeight;
+        }
+
+        document.getElementById('chat-user-input').addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') sendManualMsg();
+        });
+
+        window.onload = resetChat;
+    </script>
+</body>
+</html>

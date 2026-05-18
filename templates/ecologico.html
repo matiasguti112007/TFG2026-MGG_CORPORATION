@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGG | COMPROMISO ECO-NEURAL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@100;300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --forest-dark: #0d1a0d;
+            --forest-green: #1a2e1a;
+            --eco-leaf: #2d5a2d;
+            --gold-accent: #c5a059;
+            --creme-dirty: #f0ede5;
+            --sky-tint: #e0f0e0;
+            --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--forest-dark);
+            background: linear-gradient(180deg, var(--forest-dark) 0%, var(--forest-green) 100%);
+            color: var(--creme-dirty);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Overlay de Transición */
+        #transition-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--forest-dark); z-index: 1000; display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        #transition-overlay.hidden { opacity: 0; visibility: hidden; }
+
+        /* Navegación */
+        .nav-back-container {
+            position: fixed; top: 50px; left: 50px; z-index: 200;
+        }
+        .btn-back {
+            display: flex; align-items: center; gap: 15px; text-decoration: none;
+            color: var(--gold-accent); text-transform: uppercase; font-size: 0.7rem;
+            font-weight: 800; letter-spacing: 4px; padding: 12px 25px;
+            border: 1px solid var(--gold-accent); transition: var(--transition-smooth);
+            background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);
+        }
+        .btn-back:hover { background: var(--gold-accent); color: var(--forest-dark); transform: translateX(-5px); }
+
+        /* Hero Eco */
+        .hero-eco {
+            height: 60vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px;
+        }
+        .section-tag {
+            color: var(--gold-accent); text-transform: uppercase; letter-spacing: 12px;
+            font-size: 0.8rem; margin-bottom: 20px; font-weight: 400;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900; line-height: 1.1; margin-bottom: 20px; color: #fff;
+        }
+
+        .main-content { max-width: 1000px; margin: 0 auto; padding: 0 5% 50px; position: relative; z-index: 2; }
+
+        .concept-box {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px; border-radius: 2px; margin-bottom: 80px;
+        }
+        .concept-box h2 { font-family: 'Playfair Display'; font-size: 2.5rem; margin-bottom: 30px; color: var(--gold-accent); }
+        .concept-box p { font-size: 1.2rem; line-height: 1.8; color: #ccc; font-weight: 300; margin-bottom: 25px; }
+
+        /* Datos Eco-Friendly */
+        .eco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 60px 0; }
+        .eco-card {
+            background: rgba(45, 90, 45, 0.2); border-left: 4px solid var(--gold-accent);
+            padding: 30px; transition: var(--transition-smooth);
+        }
+        .eco-card:hover { background: rgba(45, 90, 45, 0.4); transform: translateY(-5px); }
+        .eco-card i { font-size: 2rem; color: var(--gold-accent); margin-bottom: 20px; display: block; }
+        .eco-card h3 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; }
+        .eco-card p { font-size: 0.9rem; line-height: 1.6; color: #aaa; }
+
+        /* PIE DE PÁGINA: DISEÑO DE CAMPO */
+        .eco-footer {
+            position: relative; width: 100%; height: 400px;
+            background: linear-gradient(to bottom, transparent, #122112);
+            overflow: hidden; margin-top: 50px;
+        }
+
+        .hills {
+            position: absolute; bottom: 0; width: 100%; height: 150px;
+            background: #1a2e1a; border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: scaleX(1.5); left: -25%;
+        }
+        .hills-2 {
+            position: absolute; bottom: -20px; width: 100%; height: 180px;
+            background: #0d1a0d; border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: scaleX(1.8); right: -30%; opacity: 0.8;
+        }
+
+        .tree {
+            position: absolute; bottom: 120px; font-size: 40px; color: var(--eco-leaf);
+            animation: sway 4s ease-in-out infinite; transform-origin: bottom;
+        }
+        @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+        .bird {
+            position: absolute; color: #fff; font-size: 12px;
+            animation: fly 15s linear infinite; opacity: 0.5;
+        }
+        @keyframes fly {
+            0% { transform: translate(-100px, 100px); }
+            50% { transform: translate(50vw, 50px); }
+            100% { transform: translate(110vw, 120px); }
+        }
+
+        .footer-credits {
+            position: absolute; bottom: 40px; width: 100%; text-align: center;
+            z-index: 10; font-size: 0.7rem; letter-spacing: 5px; color: var(--gold-accent);
+            text-transform: uppercase; opacity: 0.6;
+        }
+
+        .specs-table-wrapper { 
+            width: 100%; 
+            overflow-x: auto; 
+        }
+        .specs-table { 
+            white-space: nowrap; /* Evita que los textos se partan en dos líneas */
+        }
+
+        /* ==========================================================================
+        --- CONFIGURACIÓN RESPONSIVA EXCLUSIVA PARA MÓVILES Y TABLETS ---
+        ========================================================================== */
+        @media (max-width: 992px) {
+            :root { 
+                --nav-height: 80px; /* Reducimos la altura del menú para ganar pantalla */
+            }
+            
+            /* 1. Menú de Navegación */
+            .nav-content { 
+                flex-direction: column; /* Apila el logo arriba y los enlaces abajo */
+                gap: 10px; 
+                padding: 10px 0; 
+            }
+            .brand-identity { 
+                font-size: 1.4rem; 
+                letter-spacing: 4px; 
+            }
+            .nav-links { 
+                gap: 15px; 
+                flex-wrap: wrap; /* Si no caben los enlaces en una línea, bajan a la siguiente */
+                justify-content: center; 
+            }
+            .nav-links a { 
+                font-size: 0.6rem; 
+                letter-spacing: 2px; 
+            }
+
+            /* 2. Sección de Bienvenida (Hero) */
+            .hero-title { 
+                font-size: clamp(3rem, 10vw, 5rem) !important; /* Achica el título gigante */
+            }
+            .hero-motto { 
+                padding: 20px 30px; /* Reduce el colchón del lema */
+            }
+            .hero-motto p { 
+                font-size: 1.4rem; 
+            }
+            header.full-screen-hero p { 
+                font-size: 0.9rem !important; 
+                padding: 0 10px; 
+            }
+
+            /* 3. Catálogo de Productos (Grid) */
+            .product-grid { 
+                grid-template-columns: 1fr; /* Pasa de 3 columnas horizontales a 1 columna vertical */
+                gap: 40px; 
+                padding: 60px 0; 
+            }
+            .product-card { 
+                padding: 40px 20px; 
+            }
+            .product-name { 
+                font-size: 1.8rem; 
+            }
+            
+            /* 4. Glosario Técnico */
+            .glossary-grid { 
+                grid-template-columns: 1fr 1fr; /* Pasa de 4 columnas a un cómodo grid de 2x2 */
+                gap: 15px; 
+                padding: 40px 0; 
+            }
+
+            /* 5. Bloque de Mantenimiento */
+            .maintenance-block { 
+                flex-direction: column; /* Coloca la imagen arriba y los textos abajo */
+                padding: 60px 20px; 
+                text-align: center; 
+            }
+            .maint-image { 
+                padding-right: 0; 
+                margin-bottom: 40px; 
+            }
+            .maint-content { 
+                padding-left: 0; 
+            }
+            .maint-content h2 { 
+                font-size: 2.2rem; 
+            }
+            .maint-content p { 
+                font-size: 0.95rem; 
+            }
+
+            /* 6. Adaptación de la Ventana del Chatbot */
+            #chat-window { 
+                width: calc(100vw - 40px); /* Ocupa casi todo el ancho del móvil */
+                height: 450px; 
+                right: -10px; 
+                bottom: 110px; 
+            }
+            #mgg-chat-fixed {
+                /* Cambié el círculo del chat a clase en mi código anterior, 
+                pero aplicando esto a tu ID actual reducirá su tamaño en móvil */
+                transform: scale(0.85); 
+                right: 15px;
+                bottom: 15px;
+            }
+            
+            /* Títulos generales de secciones */
+            .section-header h2 { 
+                font-size: 2.2rem; 
+            }
+        }
+
+        /* Ajuste extremo para teléfonos muy pequeños (Pantallas verticales como iPhone SE) */
+        @media (max-width: 480px) {
+            .glossary-grid { 
+                grid-template-columns: 1fr; /* El glosario pasa a una sola columna */
+            }
+            .hero-title { 
+                font-size: 2.5rem !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="transition-overlay">
+        <div style="font-family: 'Playfair Display'; color: var(--gold-accent); letter-spacing: 12px; font-size: 1.8rem; font-weight: 900;">MGG ECO-LOGS</div>
+    </div>
+
+    <!-- Botón Flotante Superior -->
+    <div class="nav-back-container">
+        <a href="/conocenos" class="btn-back" id="back-link">
+            <i class="fas fa-arrow-left"></i> Volver al Dossier
+        </a>
+    </div>
+
+    <header class="hero-eco">
+        <span class="section-tag">Sustainability & Bionics</span>
+        <h1>EQUILIBRIO<br>NATURAL</h1>
+    </header>
+
+    <main class="main-content">
+        <section class="concept-box">
+            <h2>Nuestra Filosofía</h2>
+            <p>
+                En MGG Corporation, entendemos que el futuro de la biónica no puede existir sin un planeta que la sostenga. No vemos la tecnología como algo opuesto a la naturaleza, sino como una herramienta para su <span style="color: var(--gold-accent); font-weight: bold;">restauración activa</span>. 
+            </p>
+            <p>
+                Cada unidad que fabricamos integra componentes biodegradables y sistemas de energía de impacto cero, asegurando que nuestra huella digital sea tan limpia como el aire de un bosque virgen.
+            </p>
+        </section>
+
+        <div class="eco-grid">
+            <div class="eco-card">
+                <i class="fas fa-seedling"></i>
+                <h3>0% Emisiones</h3>
+                <p>Nuestras plantas de ensamblaje operan exclusivamente con energía geotérmica y solar, devolviendo el excedente a las comunidades locales.</p>
+            </div>
+            <div class="eco-card">
+                <i class="fas fa-recycle"></i>
+                <h3>Biónica Circular</h3>
+                <p>El 98% de los chasis de nuestras unidades Sentinel son reciclables al final de su ciclo de vida operativo.</p>
+            </div>
+            <div class="eco-card">
+                <i class="fas fa-leaf"></i>
+                <h3>Bio-Nanofiltros</h3>
+                <p>Nuestras unidades orgánicas filtran microplásticos del aire y agua mientras realizan sus tareas de patrullaje.</p>
+            </div>
+            <div class="eco-card">
+                <i class="fas fa-cloud-sun"></i>
+                <h3>Icarus Solar</h3>
+                <p>La red de satélites Icarus funciona mediante velas solares, eliminando la necesidad de combustible químico en la estratosfera.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="eco-footer">
+        <!-- Pájaros animados -->
+        <div class="bird" style="top: 100px; animation-delay: 0s;"><i class="fas fa-dove"></i></div>
+        <div class="bird" style="top: 150px; animation-delay: -5s;"><i class="fas fa-dove"></i></div>
+        
+        <!-- Árboles -->
+        <div class="tree" style="left: 10%;"><i class="fas fa-tree"></i></div>
+        <div class="tree" style="left: 15%; bottom: 100px; font-size: 30px; opacity: 0.7;"><i class="fas fa-tree"></i></div>
+        <div class="tree" style="right: 12%;"><i class="fas fa-tree"></i></div>
+        <div class="tree" style="right: 20%; bottom: 90px; font-size: 35px; opacity: 0.6;"><i class="fas fa-tree"></i></div>
+
+        <!-- Colinas -->
+        <div class="hills"></div>
+        <div class="hills-2"></div>
+
+        <div class="footer-credits">
+            © 2026 MGG CORPORATION | INNOVACION HACIA EL FUTURO
+        </div>
+    </footer>
+
+    <script>
+        // Función unificada para la transición de salida
+        function handleExit(e) {
+            e.preventDefault();
+            const target = this.getAttribute('href');
+            document.getElementById('transition-overlay').classList.remove('hidden');
+            setTimeout(() => { 
+                window.location.href = target; 
+            }, 800);
+        }
+
+        // Transición de entrada
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById('transition-overlay').classList.add('hidden');
+            }, 800);
+        };
+
+        // Asignar eventos a los botones de retorno
+        document.getElementById('back-link').addEventListener('click', handleExit);
+        document.getElementById('back-link-footer').addEventListener('click', handleExit);
+    </script>
+</body>
+</html>
